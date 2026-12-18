@@ -6,7 +6,7 @@ function read(){
   if(!Array.isArray(list)) throw Error()
   return list
 }
-export default function Waitlist(){
+export default function Waitlist({children}){
   const t=content.waitlist
   const [status,setStatus]=useState('')
   const [count,setCount]=useState(()=>{try{return read().length}catch{return 0}})
@@ -27,7 +27,7 @@ export default function Waitlist(){
     }catch{setStatus('failed')}
   }
   return <section id="waitlist">
-    <h2>{t.title}</h2><p>{t.desc}</p>
+    {children}<h2>{t.title}</h2><p>{t.desc}</p>
     <form noValidate onSubmit={submit}>
       <input name="email" type="email" aria-label={t.label} placeholder={t.placeholder} onChange={()=>setStatus('')}/>
       <button>{t.button}</button>

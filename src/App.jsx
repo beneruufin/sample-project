@@ -9,6 +9,7 @@ import './App.css'
 import summer from './summer.png'
 
 import Experience from './components/Experience'
+import Envelope from './components/Envelope'
 
 function Steps(){
   return <section id="steps" className="split">
@@ -66,9 +67,9 @@ function App(){
       <section id="faq" className="split"><h2>{c.faq.title}</h2>
         <div>{c.faq.items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
-      <Waitlist/>
+      <Waitlist><Envelope/></Waitlist>
     </main>
-    <footer><b>{c.brand}</b><a href="#">{c.top} ↑</a></footer>
+    <footer><b>{c.brand}</b><Kittens mood={2}/><a href="#">{c.top} ↑</a></footer>
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)

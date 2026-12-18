@@ -8,20 +8,8 @@ import './App.css'
 
 import summer from './summer.png'
 
-function QuestionCard({index,select}){
-  const h=c.hero
-  const [question,setQuestion]=useState(1)
-  const moment=h.moments[index]
-  return <section className="question" id="about">
-    <div><Kittens mood={index}/><h2>{h.prompt}</h2>
-    <div role="group" aria-label={h.prompt}>
-      {h.moments.map(([name],i)=><button key={name} aria-pressed={i===index}
-        onClick={()=>{select(i);setQuestion(1)}}>{name}</button>)}
-    </div>
-    </div><div><p aria-live="polite">{moment[question]}</p>
-    <button onClick={()=>setQuestion(q=>q%(moment.length-1)+1)}><span aria-hidden="true">↻</span> {h.next}</button></div>
-  </section>
-}
+import Experience from './components/Experience'
+
 function Steps(){
   return <section id="steps" className="split">
     <h2>{c.steps.title}</h2>
@@ -73,7 +61,7 @@ function App(){
           </svg>
         </div>
       </div>
-      <QuestionCard index={index} select={select}/>
+      <Experience index={index} select={select}/>
       <Steps/>
       <section id="faq" className="split"><h2>{c.faq.title}</h2>
         <div>{c.faq.items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>

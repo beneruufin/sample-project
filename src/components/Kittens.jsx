@@ -1,11 +1,11 @@
-function Face({mood, coat, transform}) {
+export function Face({mood, coat, transform}) {
   const eyes = ['M23 34v3m21-3v3','M21 36l4 2m17 0 4-2','M20 36q3-6 7 0m13 0q3-6 7 0']
   return <g transform={transform}>
     <path fill={coat} d="M7 26Q5 -3 13 5L26 16Q34 14 41 16L54 5Q62 1 59 27C83 74 -16 72 7 26Z"/>
     <path fill="var(--blush)" stroke="none" d="M12 21V12L20 19ZM48 19L55 12V22Z"/>
     <ellipse fill="var(--blush)" stroke="none" cx="16" cy="42" rx="6" ry="3"/>
     <ellipse fill="var(--blush)" stroke="none" cx="51" cy="42" rx="6" ry="3"/>
-    <path fill="none" d={eyes[mood]}/>
+    <path className="eyes" fill="none" d={eyes[mood]}/>
     <path fill="none" d="M29 41q2 4 5 0q2 4 5 0M4 37l-6-2m6 7-6 1m65-6 5-2m-5 7 5 1"/>
   </g>
 }

@@ -1,0 +1,8 @@
+@import "@fontsource-variable/noto-sans-kr";
+@import "@fontsource/jua/400.css";
+*{box-sizing:border-box}
+html{scroll-padding-top:100px}
+body{font-family:"Noto Sans KR Variable",system-ui,sans-serif;word-break:keep-all;line-height:1.75;letter-spacing:-.022em;color:var(--ink);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+input,button{font:inherit}
+button,summary{cursor:pointer}

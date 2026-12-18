@@ -2,6 +2,7 @@ import Kittens from './components/Kittens'
 import {useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {content as c} from './content'
+import Waitlist from './components/Waitlist'
 import './index.css'
 import './App.css'
 
@@ -39,7 +40,7 @@ function App(){
       <path d="M17 21C1 10 15 8 17 13C21 7 31 12 17 21" stroke="none" fill="var(--berry)"/>
     </svg>{c.brand}</a>
       {Object.entries(c.nav).map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}
-      </nav></header>
+      <a className="btn" href="#waitlist">{c.cta}</a></nav></header>
     <main>
       <div className="hero">
         <div className="intro">
@@ -60,6 +61,7 @@ function App(){
       <section id="faq" className="split"><h2>{c.faq.title}</h2>
         <div>{c.faq.items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
+      <Waitlist/>
     </main>
     <footer><b>{c.brand}</b><a href="#">{c.top} ↑</a></footer>
   </>

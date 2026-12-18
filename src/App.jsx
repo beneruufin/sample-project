@@ -31,15 +31,32 @@ function Steps(){
   </section>
 }
 function App(){
+  const [menuOpen,setMenuOpen]=useState(false)
   const [index,select]=useState(0)
   const h=c.hero
   return <>
-    <header><nav><a className="logo" href="#"><svg width="32" height="28" viewBox="0 0 34 28" aria-hidden="true" stroke="currentColor" strokeWidth="1.7">
+    <header onKeyDown={event=>{
+      if(event.key==='Escape' && menuOpen){
+        setMenuOpen(false)
+        event.currentTarget.querySelector('.toggle').focus()
+      }
+    }} onBlur={event=>{
+      if(!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+    }}>
+      <nav onClick={event=>{if(event.target.closest('a')) setMenuOpen(false)}}><a className="logo" href="#"><svg width="32" height="28" viewBox="0 0 34 28" aria-hidden="true" stroke="currentColor" strokeWidth="1.7">
       <rect x="2" y="4" width="30" height="21" rx="4" fill="var(--rose)"/>
       <path d="M3 6L17 17L31 6" fill="none"/>
       <path d="M17 21C1 10 15 8 17 13C21 7 31 12 17 21" stroke="none" fill="var(--berry)"/>
     </svg>{c.brand}</a>
+      <button className="toggle" aria-label="메뉴" aria-expanded={menuOpen}
+        aria-controls="links" onClick={()=>setMenuOpen(!menuOpen)}>
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d={menuOpen?'M5 5L19 19M19 5L5 19':'M3 5H21M3 12H21M3 19H21'}/>
+        </svg>
+      </button>
+      <div id="links">
       {Object.entries(c.nav).map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}
+      </div>
       <a className="btn" href="#waitlist">{c.cta}</a></nav></header>
     <main>
       <div className="hero">
